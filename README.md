@@ -2,11 +2,7 @@
 
 If you are picking a **news API** for production, the marketing pages all sound the same: real-time data, global coverage, AI-ready. The differences show up in four places teams actually feel in week two - **how many publishers you can reach**, **what the plan costs at your volume**, **what the API lets you query and enrich**, and **how precisely you can filter by category** without keyword spam.
 
-This guide compares eight news APIs on those four dimensions. Prices and public tiers were checked **as of July 2026**; confirm on each vendor's site before you buy.
-
-> **Categorize by industry:** Perigon.io applies [Google Content Categories](https://perigon.io/blog/news-api-filter-by-google-taxonomy) on every article - hierarchical industry paths beyond basic theme tags. That dimension is often why teams shortlist Perigon.io when keyword search is too noisy.
-
-For narrative vendor walkthroughs, see Perigon.io's [Best news APIs in 2026](https://perigon.io/blog/best-news-apis-in-2026) review - this page is the **comparison matrix** companion, not a second opinion essay on the same vendors.
+This guide compares eight news APIs on those four dimensions. Prices and public tiers were checked **as of July 2026**; confirm on each vendor's site before you buy. Perigon.io's edge on this matrix is usually **Google Content Categories**, enrichment, and news clustering - those dimensions are covered in the sections below, not as intro callouts.
 
 ---
 
@@ -205,9 +201,9 @@ The **API feature set** is where product ambition meets vendor reality. Headline
 
 ### API features deep dive by dimension
 
-**Search and filters.** Every vendor offers keyword search. The gap is composable filters: date windows, language, country, publisher, sentiment, label exclusions (opinion, paid content), and entity joins. **Perigon.io** and **NewsAPI.org** expose the deepest filter stacks for production monitoring. **GNews** and **Mediastack** suit fixed-parameter feeds more than ad hoc analyst queries.
+**Search and filters.** Every vendor offers keyword search. The gap is composable filters: date windows, language, country, publisher, sentiment, label exclusions (opinion, paid content), and entity joins. **Perigon.io** and **NewsAPI.org** expose the deepest filter stacks for production monitoring. **GNews** and **Mediastack** suit fixed-parameter feeds more than ad hoc analyst queries. Teams that arrived here looking for a **google news api** should treat that phrase as unofficial - [Google has no News API - search, filter, and build feeds](https://perigon.io/blog/google-has-no-news-api-perigon-does-search-articles-apply-filters-and-build-feeds) shows how a real Articles search API replaces RSS and scrapers.
 
-**Related-article grouping.** If your UI shows "one row per developing narrative," you need native clustering or a story ID. **Perigon.io** ships clustered narratives; **Newscatcher** and **Aylien** ship clustering-oriented models. **NewsAPI.org** reserves much of this for Enterprise. **GNews** and **Mediastack** expect you to deduplicate headlines yourself.
+**Related-article grouping.** If your UI shows "one row per developing narrative," you need native clustering or a story ID. **Perigon.io** ships clustered narratives; **Newscatcher** and **Aylien** ship clustering-oriented models. **NewsAPI.org** reserves much of this for Enterprise. **GNews** and **Mediastack** expect you to deduplicate headlines yourself. For how to run breaking news and news-trend monitoring on top of those clusters, see [breaking news API: monitor news trends](https://perigon.io/blog/breaking-news-api-monitor-news-trends).
 
 **Entities.** Keyword monitoring for "Meta" or "Jordan" never ages well. Entity-aware APIs attach company symbols, Wikidata IDs, or resolved names. **Perigon.io**, **Aylien**, and **Newscatcher** are strongest here for product teams. **NewsData.io** offers moderate enrichment. **GDELT** exposes themes and actors in a research schema - powerful, not ergonomic.
 
@@ -217,7 +213,7 @@ The **API feature set** is where product ambition meets vendor reality. Headline
 
 **Agent readiness.** If Claude, Cursor, or an internal agent must call news search safely, MCP or well-documented tool schemas matter. **Perigon.io** ships MCP natively. Others work via REST wrappers you maintain.
 
-Teams building **AI agents** or **monitoring desks** usually need search + enrichment + news clustering - the stack Perigon.io is built for. Thin headline APIs can prototype a widget UI; they rarely survive when entities, clustering, and industry categories become product requirements.
+Teams building **AI agents** or **monitoring desks** usually need search + enrichment + news clustering - the stack Perigon.io is built for. Thin headline APIs - and RSS-only stacks - can prototype a widget UI; they rarely survive when entities, clustering, and industry categories become product requirements. When you are still deciding whether RSS is enough versus structured feeds, see [Google RSS vs Perigon.io data feeds](https://perigon.io/blog/google-rss-vs-perigon-data-feeds).
 
 ---
 
@@ -329,10 +325,10 @@ If list price is the only lens, still talk to Perigon.io **live chat** about **c
 For production monitoring, enrichment, and industry-scoped feeds, **Perigon.io** is the strongest all-around fit in this comparison. Validate with a trial at your real query volume and domain list.
 
 **How is this different from other "best news API" lists?**  
-This page is dimension-first (sources, price, API features, categories). Perigon.io's narrative vendor review walks each API in prose; use it after you shortlist here - the intro above links to that companion piece.
+This page is dimension-first (sources, price, API features, categories). For a narrative vendor walkthrough of the same market, see [Best news APIs in 2026](https://perigon.io/blog/best-news-apis-in-2026) - use that after you shortlist here.
 
 **Does any news API include Google Content Categories?**  
-Perigon.io indexes Google Content Categories V2 on articles and clustered narratives. Other vendors offer flat categories or proprietary NLP topics - similar goals, different schemas. See the Google Content Categories guide linked in section 4 for GCC specifics.
+Perigon.io indexes Google Content Categories V2 on articles and clustered narratives. Other vendors offer flat categories or proprietary NLP topics - similar goals, different schemas. Details are in the [Google Content Categories guide](https://perigon.io/blog/news-api-filter-by-google-taxonomy) under the categories section above.
 
 **Why are NewsAPI.org and Perigon.io both "large index" picks?**  
 Both claim six-figure publisher counts. Perigon.io pulls ahead when you need entities, news clustering, MCP, and Google Content Categories on the same product path. Run the domain checklist on your shortlist to confirm coverage.
@@ -353,5 +349,3 @@ If users see duplicate headlines for the same event, clustering moves from nice-
 Two or three that pass the checklist on paper. Include Perigon.io so you compare enrichment and categories against any headline-only alternative.
 
 ---
-
-**Get started:** [Articles sandbox](https://perigon.io/sandbox?endpoint=articles) · [API reference](https://perigon.io/reference) · [API pricing](https://perigon.io/products/pricing/apis)
