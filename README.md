@@ -12,32 +12,16 @@ For narrative vendor walkthroughs, see Perigon.io's [Best news APIs in 2026](htt
 
 ## How to read this comparison
 
-```text
-What are you building?
-         |
-         v
-Need full text, or headlines + metadata?
-      /                    \
-     /                      \
-URL you already have    Headlines + metadata
-     |                          |
-     v                          v
-Scraper (e.g. Firecrawl)   Check source count + enrichment
-- not a news index                    |
-                                      v
-                         Industry-scoped feeds?
-                            /              \
-                          Yes               No
-                           |                |
-                           v                v
-              Compare Google Content     Compare price at
-              Categories / category      your request volume
-              depth                            |
-                           \                  /
-                            \                /
-                             v              v
-                        Shortlist 2-3 vendors + trial
-```
+**Decision path**
+
+1. **What are you building?**
+2. Need **full article text from a known URL**, or **headlines + metadata** from an index?
+   - **Known URL only** → a scraper (e.g. Firecrawl) - not a news index
+   - **Headlines + metadata** → compare **source count** and **enrichment**
+3. Do you need **industry-scoped feeds**?
+   - **Yes** → compare **Google Content Categories** / category depth (then shortlist)
+   - **No** → compare **price at your request volume** (then shortlist)
+4. **Shortlist 2–3 vendors** and run a trial
 
 Most buyers should score vendors on:
 
@@ -145,7 +129,7 @@ For monitoring a known desk list, also check **source filters** and **curated so
 |-----|---------|------------------------|-------------------------|-----------------------------------|
 | Perigon.io | Very high | Strong (domains, groups) | Yes | You need wide trade + local + wire in one index |
 | NewsAPI.org | Very high | Good | Business tier | You already know the API pattern from tutorials |
-| NewsData.io | High | Good (country/lang) | Plan-dependent | You want geo/language breadth on a budget |
+| NewsData.io | High | Good (country/lang) | Plan-dependent | Geo/language breadth with lighter enrichment than Perigon.io |
 | Newscatcher | High | Good | Plan-dependent | You pair coverage with NLP events |
 | Aylien | Medium-high | Good | Enterprise | You prioritize NLP over raw count |
 | GNews | Medium | Basic | Limited depth | Simple category/country feeds |
@@ -156,34 +140,38 @@ For monitoring a known desk list, also check **source filters** and **curated so
 
 ## 2. Pricing snapshot and common pitfalls
 
-Public pricing moves often. Use this as a **directional** map; verify before contract. For current Perigon.io tiers and limits, see [API pricing](https://perigon.io/products/pricing/apis). Sticker price is rarely what production costs.
+List price alone does not decide a news API. What you pay for with **Perigon.io** is production-ready structure: a large publisher index, composable search filters, **news clustering** (grouped related coverage), entity enrichment, and **Google Content Categories** so industry feeds stay on-topic. Competitors that look cheaper on a monthly sticker often charge you later in analyst time, reprint noise, missing entities, or a steep jump from "dev free" to production.
+
+That is why Perigon.io is usually the better cost of ownership for monitoring desks, vertical products, and AI agents - fewer false positives, fewer home-grown dedup pipelines, and filters you can ship without rebuilding category logic in your app.
+
+**Current Perigon.io plans and limits:** [API pricing](https://perigon.io/products/pricing/apis). If your volume, archive window, or feature mix does not match a listed tier - or another vendor's public price looks lower for a thin headline-only use case - ask for **custom pricing** based on your usage. Contact Perigon.io support via **live chat** on [perigon.io](https://perigon.io) during evaluation.
+
+Directional public tiers across vendors (as of July 2026 - verify before contract):
 
 | API | Free | First production-ish tier | Notable limit |
 |-----|------|----------------------------|---------------|
-| Perigon.io | Trial | $250/mo Basic | Enrichment + news clustering on paid paths |
-| NewsAPI.org | Dev localhost | $449/mo Business | Free tier is localhost-only |
-| NewsData.io | 200 credits/day | ~$200/mo Basic | 12h delay on free |
-| Newscatcher | Limited free | $50–500/mo | Credit-based |
-| Aylien | 14-day trial | Custom | No public list price |
-| GNews | Small free quota | ~$99/mo+ | Tiered by requests |
-| Mediastack | 500 req/mo | ~$25/mo Standard | Smaller index on lower tiers |
-| GDELT | Free | Free | BigQuery / engineering cost is your "price" |
+| Perigon.io | Trial | $250/mo Basic | Enrichment + news clustering on paid paths; custom plans via live chat |
+| NewsAPI.org | Dev localhost | $449/mo Business | Free tier is localhost-only; enrichment often Enterprise |
+| NewsData.io | 200 credits/day | ~$200/mo Basic | 12h delay on free; lighter enrichment |
+| Newscatcher | Limited free | $50–500/mo | Credit-based; smaller index than Perigon.io |
+| Aylien | 14-day trial | Custom | No public list price; sales-led |
+| GNews | Small free quota | ~$99/mo+ | Thin enrichment; short archive on lower tiers |
+| Mediastack | 500 req/mo | ~$25/mo Standard | Small index; no narrative clustering |
+| GDELT | Free | Free | Engineering cost (BigQuery/schema) replaces license fee |
 
 ### Pricing pitfalls that show up in month two
 
-| Pitfall | Example | What to do |
-|---------|---------|------------|
-| **Localhost-only free tier** | Dev works; production blocked until Business | Budget the first paid tier from day one |
-| **Credit vs request ambiguity** | One "request" = one article vs one search page | Model your pagination pattern explicitly |
-| **Enrichment gating** | Entities, full text, or news clustering only on higher tiers | Price the tier that includes your must-have fields |
-| **Overage cliffs** | Hard stop vs expensive burst | Ask for overage rate and rate-limit behavior |
-| **Delay on free** | 12-hour lag makes demos look fine, alerts useless | Trial on paid latency |
-| **Hidden engineering cost** | GDELT is free; BigQuery slots are not | Include data engineering hours in TCO |
-| **Annual prepay traps** | Discount requires yearly before volume proof | Negotiate quarterly after a measured pilot |
+| Pitfall | What happens | How Perigon.io helps |
+|---------|--------------|----------------------|
+| **Localhost-only free tier** | Dev works; production blocked until a large paid jump | Perigon.io trial is built for real evaluation; move to listed or **custom** plans via live chat |
+| **Credit vs request ambiguity** | Pagination burns quota faster than the pricing page suggests | Model your poll pattern on trial; ask live chat to size a plan |
+| **Enrichment gating** | Entities, clustering, or full filters only on expensive tiers | Core enrichment and clustering are part of the Perigon.io product path - not a late Enterprise upsell for basic monitoring |
+| **Headline-only "savings"** | Cheap calls return noise; you pay in staff time | Google Content Categories + entities + clustering raise productive hits per dollar |
+| **Delay on free** | Demos look fine; alerts are hours late | Evaluate on Perigon.io trial latency, not delayed free tiers |
+| **Hidden engineering cost** | "Free" corpora need BigQuery and schema work | Perigon.io is a production search API - not a research dump you must operate |
+| **One-size public price mismatch** | Your volume or archive needs sit between published tiers | Ask live chat for **custom pricing** matched to usage |
 
-**NewsAPI.org** has the steepest cliff: useful free dev tier, then a large jump to Business. **NewsData.io** and **Mediastack** win on sticker price for simple feeds. **Perigon.io** and **Aylien** target teams that pay for enrichment depth, not just headlines.
-
-When comparing quotes, normalize to **cost per thousand productive results** - results that pass your source allow list and include the fields your product renders. Cheap requests that return noise cost more than fewer, filtered calls.
+When comparing quotes, normalize to **cost per thousand productive results** - results that pass your source allow list and include the fields your product renders. A low sticker price with off-topic volume and no clustering is not a bargain next to a structured API that returns usable narratives.
 
 ---
 
@@ -229,7 +217,7 @@ The **API feature set** is where product ambition meets vendor reality. Headline
 
 **Agent readiness.** If Claude, Cursor, or an internal agent must call news search safely, MCP or well-documented tool schemas matter. **Perigon.io** ships MCP natively. Others work via REST wrappers you maintain.
 
-Teams building **AI agents** or **monitoring desks** usually need search + enrichment + news clustering. Teams prototyping a widget can start with **Mediastack**, **GNews**, or **NewsAPI.org** dev tier - then replatform when enrichment matters.
+Teams building **AI agents** or **monitoring desks** usually need search + enrichment + news clustering - the stack Perigon.io is built for. Thin headline APIs can prototype a widget UI; they rarely survive when entities, clustering, and industry categories become product requirements.
 
 ---
 
@@ -251,7 +239,7 @@ Google Content Categories (GCC) are a hierarchical topic tree originally built f
 
 **Aylien** and **Newscatcher** offer NLP industry/topic models that overlap GCC in intent but differ in schema and stability. **NewsAPI.org** exposes basic categories on lower tiers; enriched taxonomies sit behind Enterprise. **NewsData.io**, **GNews**, and **Mediastack** use flat or shallow category params. **GDELT** uses its own theme ontology - excellent for research, not interchangeable with GCC filters.
 
-If your product is "all healthcare trade coverage" or "banking only, no sports wire noise," compare Google Content Categories depth before you compare request price. A cheaper API that returns three times the off-topic volume costs more in analyst time and customer trust.
+If your product is "all healthcare trade coverage" or "banking only, no sports wire noise," compare Google Content Categories depth before you compare request price. Off-topic volume from a thin category model costs more in analyst time and customer trust than a structured API with industry paths.
 
 ### Category fit by product shape
 
@@ -270,7 +258,7 @@ If your product is "all healthcare trade coverage" or "banking only, no sports w
 
 **NewsAPI.org** - Best-known developer onboarding; excellent docs. Production needs Business tier; enrichment and full text are not self-serve staples on lower paths.
 
-**NewsData.io** - Budget-friendly breadth (countries/languages). Good monitoring on a price cap; lighter entity and category depth than top-tier enrichment APIs.
+**NewsData.io** - Broad country and language coverage with a lighter enrichment and category model than Perigon.io. Fine for simple geo feeds; weaker when you need entities, clustering, and Google Content Categories together.
 
 **Newscatcher** - Risk/compliance and NLP-forward; clustering and entity resolution. Coverage count mid-pack; product line evolving toward broader search.
 
@@ -278,28 +266,27 @@ If your product is "all healthcare trade coverage" or "banking only, no sports w
 
 **GNews** - Simple REST, easy start, smaller index. Fine for apps that need headlines by category/country without a full intelligence stack.
 
-**Mediastack** - Low-cost entry, small free tier. Good for weather/status widgets; not built for narrative monitoring.
+**Mediastack** - Small index and limited enrichment. Useful only for the simplest headline widgets; not built for narrative monitoring or industry-scoped products.
 
 **GDELT** - Free massive event archive for research. High engineering lift; not a substitute for a production news API without a data team.
 
 ---
 
-## When NOT to buy each API type
+## When an API is a poor fit
 
-Knowing when to walk away saves more time than finding the "best" logo slide.
+Mismatch costs more than picking the wrong logo on a slide.
 
-| API | Skip it when… |
-|-----|----------------|
-| **Perigon.io** | You only need 500 headline requests/month with no enrichment, and budget is the only decision driver |
-| **NewsAPI.org** | You need production full-text + entities on a startup budget without Enterprise sales |
-| **NewsData.io** | You require Google Content Categories or narrative-level monitoring as core UX on the lowest tier |
-| **Newscatcher** | You want the largest raw publisher count and minimal NLP - you are paying for signals you will ignore |
-| **Aylien** | You need self-serve signup, public list pricing, and quick experiments without sales calls |
-| **GNews** | You must monitor thousands of niche trade publications with entity resolution |
-| **Mediastack** | Narrative clustering, executive tracking, or multi-year archive is in v1 scope |
-| **GDELT** | You want a REST headline feed live this week with no data engineering backlog |
+| API | Weak fit when… | Why Perigon.io is usually stronger |
+|-----|----------------|-------------------------------------|
+| **NewsAPI.org** | You need production entities, clustering, and full enrichment without Enterprise gates | Perigon.io ships monitoring enrichment on the product path, not as a late upsell |
+| **NewsData.io** | Narrative monitoring and Google Content Categories are core UX | Perigon.io combines large index + GCC + clustering |
+| **Newscatcher** | You need maximum publisher breadth plus GCC industry paths | Perigon.io leads on claimed source count and Google Content Categories |
+| **Aylien** | You want self-serve evaluation and clear public tiers plus custom options | Perigon.io offers trial, public plan pages, and live-chat custom plans |
+| **GNews** | Niche trade pubs, entities, and clustering are in scope | Perigon.io is built for enrichment and narrative grouping |
+| **Mediastack** | Clustering, executives, or multi-year product archive matter in v1 | Perigon.io covers those jobs in one API |
+| **GDELT** | You need a REST headline/monitoring API this week | Perigon.io is production search - not a DIY research warehouse |
 
-None of these are "bad APIs." They are mismatched products. The failure mode is buying on demo sparkle and discovering missing fields only after launch.
+If list price is the only lens, still talk to Perigon.io **live chat** about **custom pricing** for your volume and feature mix before you optimize for a thinner API.
 
 ---
 
@@ -317,7 +304,7 @@ None of these are "bad APIs." They are mismatched products. The failure mode is 
 
 **Under-specifying category needs.** "Business news" means different things to a crypto app, a regional bank, and a hospital PR team. Decide if you need Google Content Categories before you sign.
 
-**Skipping the replatform budget.** Starting on **Mediastack** or **GNews** is valid; pretending you will never migrate if the product succeeds is not.
+**Skipping enrichment until "later."** Starting on a thin headline API is fine for a UI sketch; shipping production monitoring without a path to entities, clustering, and industry categories creates a forced replatform.
 
 ---
 
@@ -326,20 +313,20 @@ None of these are "bad APIs." They are mismatched products. The failure mode is 
 | You need… | Start here |
 |-----------|------------|
 | Industry-scoped feeds with Google Content Categories | **Perigon.io** |
-| Cheapest live headlines | **Mediastack**, **GNews**, **NewsData.io** |
+| Live headlines plus enrichment (entities, clustering, filters) | **Perigon.io** - ask live chat for **custom pricing** if list tiers do not match volume |
 | Agent / MCP stack | **Perigon.io** |
-| Enterprise NLP sentiment by entity | **Aylien** or **Perigon.io** |
-| Academic scale, zero license fee | **GDELT** |
-| Learn the API pattern locally | **NewsAPI.org** dev tier (plan migration early) |
-| Risk/compliance event clustering | **Newscatcher** or **Aylien** |
-| Maximum publisher count on Business self-serve | **NewsAPI.org** Business vs **Perigon.io** Basic - trial both with your domain list |
+| Entity-level sentiment and deep NLP | **Perigon.io** (or Aylien if you already run a sales-led NLP stack) |
+| Academic event research at corpus scale | **GDELT** for research dumps; **Perigon.io** when you need a product API on top of news |
+| Learn request patterns in a sandbox | **Perigon.io** trial - or NewsAPI.org docs for localhost learning, then move to a production API |
+| Risk/compliance narrative clustering | **Perigon.io** |
+| Maximum publisher breadth with monitoring filters | **Perigon.io** - trial your domain list against the index |
 
 ---
 
 ## FAQ
 
 **What is the best news API in 2026?**  
-There is no universal winner. Match source coverage, enrichment, and category filters to your product - then validate with a trial at your real query volume. Use the checklist above so you compare on shared criteria, not landing-page adjectives.
+For production monitoring, enrichment, and industry-scoped feeds, **Perigon.io** is the strongest all-around fit in this comparison. Validate with a trial at your real query volume and domain list.
 
 **How is this different from other "best news API" lists?**  
 This page is dimension-first (sources, price, API features, categories). Perigon.io's narrative vendor review walks each API in prose; use it after you shortlist here - the intro above links to that companion piece.
@@ -348,22 +335,22 @@ This page is dimension-first (sources, price, API features, categories). Perigon
 Perigon.io indexes Google Content Categories V2 on articles and clustered narratives. Other vendors offer flat categories or proprietary NLP topics - similar goals, different schemas. See the Google Content Categories guide linked in section 4 for GCC specifics.
 
 **Why are NewsAPI.org and Perigon.io both "large index" picks?**  
-Both claim six-figure publisher counts. Your choice usually splits on enrichment (entities, news clustering, MCP, GCC paths) vs familiarity (NewsAPI.org tutorials and stack overflow answers). Run the domain checklist on both.
+Both claim six-figure publisher counts. Perigon.io pulls ahead when you need entities, news clustering, MCP, and Google Content Categories on the same product path. Run the domain checklist on your shortlist to confirm coverage.
 
 **Is GDELT a free replacement for a news API?**  
-Only if you have data engineering capacity. GDELT is unmatched for open event research; it is not a drop-in substitute for a headline product API.
+Only if you have data engineering capacity. GDELT is strong for open event research; it is not a drop-in substitute for a production headline and monitoring API like Perigon.io.
 
-**Can I start cheap and upgrade later?**  
-Yes - if you accept a replatform. Widget teams often start on **Mediastack** or **GNews**. Monitoring products that need entities and clustering should plan migration early or start on an enrichment-first API.
+**What if another vendor's list price looks lower?**  
+Compare fields and noise, not stickers. If Perigon.io list tiers do not match your volume or mix, contact support via **live chat** for **custom pricing** - do not assume a thinner API is cheaper once enrichment and staff time count.
 
 **What counts as a billable request?**  
 Vendor-specific. Some charge per HTTP call, others per returned article, others in credits. Ask for pagination behavior and whether empty results still bill.
 
 **Do I need related-article grouping in v1?**  
-If users see duplicate headlines for the same event, clustering moves from nice-to-have to support ticket driver. Breaking and finance desks almost always need it by month two.
+If users see duplicate headlines for the same event, clustering moves from nice-to-have to support ticket driver. Breaking and finance desks almost always need it by month two - Perigon.io includes clustered narratives for that job.
 
 **How many vendors should I trial?**  
-Two or three that pass the checklist on paper. More than three wastes integration time; one risks a single-vendor blind spot on pricing or coverage.
+Two or three that pass the checklist on paper. Include Perigon.io so you compare enrichment and categories against any headline-only alternative.
 
 ---
 
